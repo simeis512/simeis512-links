@@ -5,85 +5,118 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>コトンのリンク</title>
     <meta name="description" content="コトンのリンク集">
+    <meta name="theme-color" content="#100e1c">
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans+JP:wght@300;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+        }
+    }
+    </script>
 </head>
 <body>
     <canvas id="grid-canvas"></canvas>
 
-    <div class="container">
+    <div class="container" id="playfield">
         <h1 class="site-title">コトンのリンク</h1>
+
+        <!-- 「―・―」: まんなかの丸をクリックすると落ちる -->
+        <div class="drop-rail">
+            <span class="rail"></span>
+            <button class="marble-slot" id="marble-slot" type="button" aria-label="まるを落とす"></button>
+            <span class="rail"></span>
+        </div>
 
         <nav>
             <ul class="link-list" id="link-list">
-                <li style="--i:0"><a href="https://twitter.com/simeis512" target="_blank" rel="noopener noreferrer" class="link-button" id="link-x"><span class="link-label">X (旧Twitter)</span><span class="link-arrow">→</span></a></li>
-                <li style="--i:1"><a href="https://vrchat.com/home/user/usr_14ca2167-39c5-4a22-a983-d00351c04570" target="_blank" rel="noopener noreferrer" class="link-button" id="link-vrchat"><span class="link-label">VRChat</span><span class="link-arrow">→</span></a></li>
-                <li style="--i:2"><a href="https://note.com/simeis512" target="_blank" rel="noopener noreferrer" class="link-button" id="link-note"><span class="link-label">note</span><span class="link-arrow">→</span></a></li>
-                <li style="--i:3"><a href="https://github.com/simeis512" target="_blank" rel="noopener noreferrer" class="link-button" id="link-github"><span class="link-label">GitHub</span><span class="link-arrow">→</span></a></li>
-                <li style="--i:4"><a href="https://soundcloud.com/simeis" target="_blank" rel="noopener noreferrer" class="link-button" id="link-soundcloud"><span class="link-label">SoundCloud</span><span class="link-arrow">→</span></a></li>
-                <li style="--i:5"><a href="https://www.youtube.com/@simeis512" target="_blank" rel="noopener noreferrer" class="link-button" id="link-youtube"><span class="link-label">YouTube</span><span class="link-arrow">→</span></a></li>
-                <li style="--i:6"><a href="https://simeis512.booth.pm/" target="_blank" rel="noopener noreferrer" class="link-button" id="link-booth"><span class="link-label">Booth</span><span class="link-arrow">→</span></a></li>
-                <li style="--i:7"><a href="https://hub.vroid.com/users/668060" target="_blank" rel="noopener noreferrer" class="link-button" id="link-vroidhub"><span class="link-label">VRoid Hub</span><span class="link-arrow">→</span></a></li>
+                <li style="--i:0">
+                    <a href="https://twitter.com/simeis512" target="_blank" rel="noopener noreferrer" class="link-button label-left" id="link-x" data-key="x" data-win="0.58,0.96" data-hinge="l" style="--x0:0.58;--x1:0.96;--c:#9fb3ff">
+                        <span class="link-label">X (旧Twitter)</span>
+                        <span class="win">
+                            <span class="peek"><img class="chara" src="assets/chara/x.svg" alt="" draggable="false"><span class="icon" data-icon="x"></span></span>
+                            <span class="cover hinge-l" aria-hidden="true"><i class="pin"></i></span>
+                        </span>
+                    </a>
+                </li>
+                <li style="--i:1">
+                    <a href="https://vrchat.com/home/user/usr_14ca2167-39c5-4a22-a983-d00351c04570" target="_blank" rel="noopener noreferrer" class="link-button label-left" id="link-vrchat" data-key="vrchat" data-win="0.3,0.8" data-hinge="r" style="--x0:0.3;--x1:0.8;--c:#7ff5d8">
+                        <span class="link-label">VRChat</span>
+                        <span class="win">
+                            <span class="peek"><img class="chara" src="assets/chara/vrchat.svg" alt="" draggable="false"><span class="icon" data-icon="vrchat"></span></span>
+                            <span class="cover hinge-r" aria-hidden="true"><i class="pin"></i></span>
+                        </span>
+                    </a>
+                </li>
+                <li style="--i:2">
+                    <a href="https://note.com/simeis512" target="_blank" rel="noopener noreferrer" class="link-button label-right" id="link-note" data-key="note" data-win="0.04,0.48" data-hinge="l" style="--x0:0.04;--x1:0.48;--c:#ffe08a">
+                        <span class="link-label">note</span>
+                        <span class="win">
+                            <span class="peek"><img class="chara" src="assets/chara/note.svg" alt="" draggable="false"><span class="icon" data-icon="note"></span></span>
+                            <span class="cover hinge-l" aria-hidden="true"><i class="pin"></i></span>
+                        </span>
+                    </a>
+                </li>
+                <li style="--i:3">
+                    <a href="https://github.com/simeis512" target="_blank" rel="noopener noreferrer" class="link-button label-right" id="link-github" data-key="github" data-win="0.2,0.7" data-hinge="l" style="--x0:0.2;--x1:0.7;--c:#c9b6ff">
+                        <span class="link-label">GitHub</span>
+                        <span class="win">
+                            <span class="peek"><img class="chara" src="assets/chara/github.svg" alt="" draggable="false"><span class="icon" data-icon="github"></span></span>
+                            <span class="cover hinge-l" aria-hidden="true"><i class="pin"></i></span>
+                        </span>
+                    </a>
+                </li>
+                <li style="--i:4">
+                    <a href="https://soundcloud.com/simeis" target="_blank" rel="noopener noreferrer" class="link-button label-right" id="link-soundcloud" data-key="soundcloud" data-win="0.08,0.44" data-hinge="r" style="--x0:0.08;--x1:0.44;--c:#ffb38a">
+                        <span class="link-label">SoundCloud</span>
+                        <span class="win">
+                            <span class="peek"><img class="chara" src="assets/chara/soundcloud.svg" alt="" draggable="false"><span class="icon" data-icon="soundcloud"></span></span>
+                            <span class="cover hinge-r" aria-hidden="true"><i class="pin"></i></span>
+                        </span>
+                    </a>
+                </li>
+                <li style="--i:5">
+                    <a href="https://www.youtube.com/@simeis512" target="_blank" rel="noopener noreferrer" class="link-button label-left" id="link-youtube" data-key="youtube" data-win="0.56,0.96" data-hinge="r" style="--x0:0.56;--x1:0.96;--c:#ff9ea8">
+                        <span class="link-label">YouTube</span>
+                        <span class="win">
+                            <span class="peek"><img class="chara" src="assets/chara/youtube.svg" alt="" draggable="false"><span class="icon" data-icon="youtube"></span></span>
+                            <span class="cover hinge-r" aria-hidden="true"><i class="pin"></i></span>
+                        </span>
+                    </a>
+                </li>
+                <li style="--i:6">
+                    <a href="https://simeis512.booth.pm/" target="_blank" rel="noopener noreferrer" class="link-button label-left" id="link-booth" data-key="booth" data-win="0.3,0.8" data-hinge="l" style="--x0:0.3;--x1:0.8;--c:#ffc6e0">
+                        <span class="link-label">Booth</span>
+                        <span class="win">
+                            <span class="peek"><img class="chara" src="assets/chara/booth.svg" alt="" draggable="false"><span class="icon" data-icon="booth"></span></span>
+                            <span class="cover hinge-l" aria-hidden="true"><i class="pin"></i></span>
+                        </span>
+                    </a>
+                </li>
+                <li style="--i:7">
+                    <a href="https://hub.vroid.com/users/668060" target="_blank" rel="noopener noreferrer" class="link-button label-right" id="link-vroidhub" data-key="vroid" data-win="0.02,0.6" data-hinge="l" data-hole="0.10" style="--x0:0.02;--x1:0.6;--c:#a6f0ff">
+                        <span class="link-label">VRoid Hub</span>
+                        <span class="win">
+                            <span class="peek"><img class="chara" src="assets/chara/vroid.svg" alt="" draggable="false"><span class="icon" data-icon="vroid"></span></span>
+                            <span class="cover hinge-l" aria-hidden="true"><i class="pin"></i><i class="hole"></i></span>
+                        </span>
+                    </a>
+                </li>
             </ul>
         </nav>
+
+        <div class="ar-gate" id="ar-gate" hidden>
+            <p class="ar-gate-msg">ひみつの入り口がひらいた</p>
+            <button class="ar-gate-btn" id="ar-gate-btn" type="button"><span>AR MODE</span></button>
+        </div>
+
+        <div class="marble" id="marble" aria-hidden="true"><i class="face"></i></div>
     </div>
 
-    <script>
-    /* 背景グリッドアニメーション */
-    (() => {
-        const canvas = document.getElementById('grid-canvas');
-        const ctx = canvas.getContext('2d');
-        let w, h, cols, rows;
-        const CELL = 40;
-
-        function resize() {
-            w = canvas.width = window.innerWidth;
-            h = canvas.height = window.innerHeight;
-            cols = Math.ceil(w / CELL) + 1;
-            rows = Math.ceil(h / CELL) + 1;
-        }
-        resize();
-        window.addEventListener('resize', resize);
-
-        let time = 0;
-        function draw() {
-            time += 0.003;
-            ctx.clearRect(0, 0, w, h);
-
-            for (let x = 0; x < cols; x++) {
-                for (let y = 0; y < rows; y++) {
-                    const px = x * CELL;
-                    const py = y * CELL;
-                    /* ゆらぎで点の明るさを変化 */
-                    const n = Math.sin(x * 0.3 + time) * Math.cos(y * 0.3 + time * 0.7);
-                    const alpha = 0.04 + Math.max(0, n) * 0.10;
-                    ctx.fillStyle = `rgba(0, 255, 200, ${alpha})`;
-                    ctx.fillRect(px, py, 1.2, 1.2);
-                }
-            }
-
-            /* 縦横のグリッド線 */
-            ctx.strokeStyle = 'rgba(0, 255, 200, 0.03)';
-            ctx.lineWidth = 0.5;
-            for (let x = 0; x < cols; x++) {
-                ctx.beginPath();
-                ctx.moveTo(x * CELL, 0);
-                ctx.lineTo(x * CELL, h);
-                ctx.stroke();
-            }
-            for (let y = 0; y < rows; y++) {
-                ctx.beginPath();
-                ctx.moveTo(0, y * CELL);
-                ctx.lineTo(w, y * CELL);
-                ctx.stroke();
-            }
-
-            requestAnimationFrame(draw);
-        }
-        draw();
-    })();
-    </script>
+    <script type="module" src="js/main.js"></script>
 </body>
 </html>
